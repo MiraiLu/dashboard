@@ -1,0 +1,20 @@
+{
+  "name": "Англійська щодня",
+  "short_name": "English",
+  "description": "Самостійне вивчення англійської за твоїми підручниками",
+  "lang": "uk",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f6f2",
+  "theme_color": "#1f6f6b",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Сесія на 12 хв", "short_name": "Сесія", "url": "./#/run", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
