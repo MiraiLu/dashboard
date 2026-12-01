@@ -439,8 +439,10 @@ export function settingsView(root, app) {
       h('div', { class: 'col' },
         h('button', { class: 'btn soft wide', onclick: async () => {
           const data = await exportAll();
+          const name = `english-trainer-${dayKey()}.json`;
+          if (window.AndroidBridge && window.AndroidBridge.saveFile) { window.AndroidBridge.saveFile(name, 'application/json', JSON.stringify(data)); return; }
           const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
-          const a = h('a', { href: URL.createObjectURL(blob), download: `english-trainer-${dayKey()}.json` });
+          const a = h('a', { href: URL.createObjectURL(blob), download: name });
           document.body.appendChild(a); a.click(); a.remove();
         } }, 'Зберегти копію у файл'),
         h('button', { class: 'btn soft wide', onclick: () => file.click() }, 'Відновити з файлу'), file,

@@ -129,7 +129,7 @@ function maybeAutoStart() {
   await app.reload();
   if (!maybeAutoStart()) await render();
   persistStorage();
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  if ('serviceWorker' in navigator && location.protocol !== 'file:' && !window.AndroidBridge) {
     navigator.serviceWorker.register('./sw.js').catch(() => { /* офлайн-режим недоступний */ });
   }
 })().catch((e) => { console.error(e); toast('Помилка запуску: ' + e.message, 8000); });
